@@ -1,3 +1,16 @@
-
 # graphify-axet
 .graphify/
+
+# Maven build output
+target/
+
+# Application logs
+log/
+
+# IDE files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
