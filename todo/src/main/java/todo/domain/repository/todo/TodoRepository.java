@@ -2,11 +2,13 @@ package todo.domain.repository.todo;
 
 import todo.domain.model.Todo;
 
+import org.apache.ibatis.annotations.Param;
+
 import java.util.Collection;
 
 public interface TodoRepository {
 
-    Todo findOne(String todoId);
+    Todo findOne(@Param("todoId") String todoId);
 
     Collection<Todo> findAll();
 
@@ -16,5 +18,5 @@ public interface TodoRepository {
 
     void delete(Todo todo);
 
-    long countByFinished(boolean finished);
+    long countByFinished(@Param("finished") boolean finished);
 }

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="todo.domain.repository.todo.TodoRepository">
+
+    <!-- Mapping Column on Terasoluna with DB PostgreSQL-->
+    <resultMap id="todoResultMap" type="todo.domain.model.Todo">
+        <id property="todoId" column="todo_id" />
+        <result property="todoTitle" column="todo_title" />
+        <result property="finished" column="finished" />
+        <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <!-- Get one todo by ID -->
+    <select id="findOne" resultMap="todoResultMap">
+        SELECT todo_id, todo_title, finished, created_at
+        FROM public.todo
+        WHERE todo_id = #{todoId} 
+    </select>
+
+    <!-- Get all todo -->
+    <select id="findAll" resultMap="todoResultMap">
+        SELECT todo_id, todo_title, finished, created_at
+        FROM public.todo
+        ORDER BY created_at, todo_id
+    </select>
+
+    <!-- Add todo -->
+    <insert id="create">
+        INSERT INTO public.todo (todo_id, todo_title, finished, created_at)
+        VALUES (#{todoId}, #{todoTitle}, #{finished}, #{createdAt})
+    </insert>
+
+    <!-- Update todo -->
+    <update id="update">
+        UPDATE public.todo
+        SET todo_title = #{todoTitle},
+            finished = #{finished},
+            created_at = #{createdAt}
+        WHERE todo_id = #{todoId}
+    </update>
+
+    <!-- Delete todo by id -->
+    <delete id="delete">
+        DELETE FROM public.todo
+        WHERE todo_id = #{todoId}
+    </delete>
+
+    <!-- Counting todo by status finish -->
+    <select id="countByFinished" resultType="long">
+        SELECT COUNT(*)
+        FROM public.todo
+        WHERE finished = #{finished}
+    </select>
+
+</mapper>
+

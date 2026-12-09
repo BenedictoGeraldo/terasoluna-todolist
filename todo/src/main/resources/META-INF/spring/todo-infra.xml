@@ -1,8 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:tx="http://www.springframework.org/schema/tx"
     xsi:schemaLocation="
-        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/tx
+        http://www.springframework.org/schema/tx/spring-tx.xsd
     ">
+
+    <!-- Koneksi ke PostgreSQL -->
+    <bean id="dataSource"
+        class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName"
+            value="org.postgresql.Driver" />
+        <property name="url"
+            value="jdbc:postgresql://localhost:5432/todo-list-trsln" />
+        <property name="username"
+            value="${database.username}" />
+        <property name="password"
+            value="${database.password}" />
+    </bean>
+
+    <!-- 2. Pengelola transaksi database -->
+    <bean id="transactionManager"
+        class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dataSource" />
+    </bean>
+
+    <!-- Mengaktifkan @Transactional -->
+    <tx:annotation-driven transaction-manager="transactionManager" />
+
+    <!-- 3. Menghubungkan MyBatis dengan DataSource -->
+    <bean id="sqlSessionFactory"
+        class="org.mybatis.spring.SqlSessionFactoryBean">
+        <property name="dataSource" ref="dataSource" />
+        <property name="mapperLocations"
+            value="classpath*:todo/domain/repository/todo/*.xml" />
+    </bean>
+
+    <!-- 4. Menemukan interface mapper MyBatis -->
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <property name="basePackage"
+            value="todo.domain.repository.todo" />
+        <property name="sqlSessionFactoryBeanName"
+            value="sqlSessionFactory" />
+    </bean>
 
 </beans>
